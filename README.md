@@ -27,29 +27,30 @@ Un modelo de lenguaje tipo GPT escrito **desde cero en C++17**, sin frameworks d
 Cada bloque calcula:
 
 ```math
-H = X + \text{MHA}(\text{RMSNorm}(X)), \qquad Y = H + \text{SwiGLU}(\text{RMSNorm}(H))
+\boxed{H = X + \text{MHA}(\text{RMSNorm}(X)), \qquad Y = H + \text{SwiGLU}(\text{RMSNorm}(H))}
 ```
 
 Atención causal, con RoPE aplicado sobre las consultas y claves:
 
 ```math
-\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^{\top}}{\sqrt{d_h}} + M_{\text{causal}}\right)V
+\boxed{\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^{\top}}{\sqrt{d_h}} + M_{\text{causal}}\right)V}
 ```
 
 Feed-forward:
 
 ```math
-\text{SwiGLU}(X) = \left(\text{SiLU}(XW_a) \odot XW_b\right)W_c
+\boxed{\text{SwiGLU}(X) = \left(\text{SiLU}(XW_a) \odot XW_b\right)W_c}
 ```
 
 Salida, reutilizando la matriz de embeddings:
 
 ```math
-\text{logits} = \hat{H}E^{\top}
+\boxed{\text{logits} = \hat{H}E^{\top}}
 ```
 
 Hay más detalle en [`arquitectura_gpt.pdf`](arquitectura_gpt.pdf) y en los comentarios de [`src/model.h`](src/model.h).
 
+## Estructura
 
 ```
 textModel-cpp/
