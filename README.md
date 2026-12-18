@@ -24,31 +24,26 @@ Un modelo de lenguaje tipo GPT escrito **desde cero en C++17**, sin frameworks d
 | Vocabulario (`vocab_size`) | 8192 |
 | Parámetros totales | ~5,3 millones |
 
-Cada bloque calcula:
-
-```math
-\boxed{H = X + \text{MHA}(\text{RMSNorm}(X)), \qquad Y = H + \text{SwiGLU}(\text{RMSNorm}(H))}
-```
-
 Atención causal, con RoPE aplicado sobre las consultas y claves:
-
+ 
 ```math
 \boxed{\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^{\top}}{\sqrt{d_h}} + M_{\text{causal}}\right)V}
 ```
-
+ 
 Feed-forward:
-
+ 
 ```math
 \boxed{\text{SwiGLU}(X) = \left(\text{SiLU}(XW_a) \odot XW_b\right)W_c}
 ```
-
+ 
 Salida, reutilizando la matriz de embeddings:
-
+ 
 ```math
 \boxed{\text{logits} = \hat{H}E^{\top}}
 ```
-
+ 
 Hay más detalle en [`arquitectura_gpt.pdf`](arquitectura_gpt.pdf) y en los comentarios de [`src/model.h`](src/model.h).
+ 
 
 ## Estructura
 
