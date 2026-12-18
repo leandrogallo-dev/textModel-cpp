@@ -67,6 +67,7 @@ textModel-cpp/
 
 - Compilador con soporte de C++17 y OpenMP (`g++`)
 - OpenBLAS con sus archivos de desarrollo (el código incluye `<openblas/cblas.h>`)
+- Para visualizar las formulas matematicas (`model.h`) usar la extension de VsCode `Comment Formula`
 - Python 3 con las dependencias:
 
 ```bash
